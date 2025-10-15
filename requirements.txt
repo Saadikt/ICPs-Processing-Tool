@@ -1,7 +1,16 @@
+# Core app framework
 streamlit
-pandas
 plotly
+
+# Data handling
+pandas
 numpy
 openpyxl
-tqdm
 PyYAML
+
+# CLI + utilities
+tqdm
+phonenumbers
+
+# Optional but safe and useful (for logging, JSON, etc.)
+requests
