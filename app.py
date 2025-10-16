@@ -894,34 +894,63 @@ class DashboardAnalyzer:
         
         st.plotly_chart(fig, use_container_width=True)
 
+
     def display_approved_analysis(self):
-        """Display approved analysis"""
+        """Display approved analysis with simplified tier dashboard"""
         st.markdown('<div class="section-header">✅ Approved Analysis</div>', unsafe_allow_html=True)
         
         if self.approved_df.empty:
             st.info("No approved data available for analysis")
             return
-
+    
         categories = self.get_processed_categories()
         
         if not categories:
             st.info("No categories found in approved data")
             return
-
+    
         approved_numeric = self.approved_df.copy()
         approved_numeric['total_contacts'] = pd.to_numeric(approved_numeric['total_contacts'], errors='coerce')
         total_approved = approved_numeric['total_contacts'].sum()
         
-        col1, col2, col3 = st.columns(3)
+        # Summary Metrics
+        col1, col2, col3, col4 = st.columns(4)
         col1.metric("Approved Contacts", f"{int(total_approved):,}")
         col2.metric("Categories", len(categories))
         col3.metric("Unique Titles", f"{approved_numeric['unique_titles'].astype(float).sum():,}")
-
+        col4.metric("Country Coverage", f"{approved_numeric['country'].nunique():,}")
+    
+        # SIMPLIFIED DASHBOARD SECTION
+        st.markdown("---")
+        st.markdown("### 📊 Tier Distribution Dashboard")
+        
+        # Simple Category Selector
+        selected_category = st.selectbox(
+            "Select Category",
+            ["All Categories"] + categories,
+            help="Choose a category to view tier distribution",
+            key="simple_dashboard_category"
+        )
+        
+        # Filter data based on category selection
+        if selected_category == "All Categories":
+            dashboard_data = approved_numeric
+            title_suffix = "All Categories"
+        else:
+            dashboard_data = approved_numeric[approved_numeric['icp_category'] == selected_category]
+            title_suffix = selected_category
+        
+        # Display tier distribution
+        self.display_simple_tier_distribution(dashboard_data, title_suffix)
+        
+        # EXISTING DRILL-DOWN ANALYSIS
+        st.markdown("---")
         st.markdown("### 🔍 Drill-down Analysis")
+        
         col1, col2, col3 = st.columns(3)
         
         with col1:
-            selected_category = st.selectbox(
+            selected_drill_category = st.selectbox(
                 "Category",
                 categories,
                 help="Select ICP category",
@@ -929,8 +958,8 @@ class DashboardAnalyzer:
             )
         
         with col2:
-            if selected_category:
-                tiers = self.get_tiers_for_category(selected_category)
+            if selected_drill_category:
+                tiers = self.get_tiers_for_category(selected_drill_category)
                 selected_tier = st.selectbox(
                     "Tier",
                     tiers,
@@ -942,8 +971,8 @@ class DashboardAnalyzer:
                 st.selectbox("Tier", [], key="approved_tier_empty")
         
         with col3:
-            if selected_category and selected_tier:
-                countries = self.get_countries_for_category_tier(selected_category, selected_tier)
+            if selected_drill_category and selected_tier:
+                countries = self.get_countries_for_category_tier(selected_drill_category, selected_tier)
                 selected_country = st.selectbox(
                     "Country",
                     countries,
@@ -953,11 +982,72 @@ class DashboardAnalyzer:
             else:
                 selected_country = None
                 st.selectbox("Country", [], key="approved_country_empty")
-
-        if selected_category and selected_tier and selected_country:
-            self.display_combination_dashboard(selected_category, selected_tier, selected_country)
+    
+        if selected_drill_category and selected_tier and selected_country:
+            self.display_combination_dashboard(selected_drill_category, selected_tier, selected_country)
         else:
             st.info("Select a Category, Tier, and Country to view detailed analysis")
+    
+    def display_simple_tier_distribution(self, data, title_suffix):
+        """Display simple tier distribution bar chart"""
+        if data.empty:
+            st.info("No data available for the selected category")
+            return
+        
+        # Calculate tier totals
+        tier_totals = data.groupby('icp_tier')['total_contacts'].sum().sort_values(ascending=False)
+        
+        if tier_totals.empty:
+            st.info("No tier data available")
+            return
+        
+        # Create simple bar chart
+        fig = go.Figure()
+        
+        # Color scheme based on number of tiers
+        colors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6']
+        
+        fig.add_trace(go.Bar(
+            x=tier_totals.index,
+            y=tier_totals.values,
+            marker_color=colors[:len(tier_totals)],
+            opacity=0.8,
+            hovertemplate='<b>%{x}</b><br>Contacts: %{y:,}<extra></extra>',
+            text=tier_totals.values,
+            texttemplate='%{text:,}',
+            textposition='auto'
+        ))
+        
+        total_contacts = tier_totals.sum()
+        
+        fig.update_layout(
+            height=400,
+            title=f"Approved Contacts by Tier - {title_suffix}<br><sub>Total: {total_contacts:,} contacts</sub>",
+            xaxis_title="Tier",
+            yaxis_title="Approved Contacts",
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(color='#e2e8f0', family='Inter'),
+            xaxis=dict(showgrid=False),
+            yaxis=dict(showgrid=True, gridcolor='#334155'),
+            showlegend=False
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+        # Show tier breakdown as metrics
+        st.markdown("#### Tier Breakdown")
+        cols = st.columns(len(tier_totals))
+        
+        for i, (tier, count) in enumerate(tier_totals.items()):
+            with cols[i]:
+                percentage = (count / total_contacts * 100) if total_contacts > 0 else 0
+                st.metric(
+                    label=f"Tier {tier}",
+                    value=f"{int(count):,}",
+                    delta=f"{percentage:.1f}%"
+                )    
+
 
     def display_combination_dashboard(self, category, tier, country):
         """Display combination dashboard"""
