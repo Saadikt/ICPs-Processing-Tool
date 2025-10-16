@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ICP Processing Platform - Modern Dark Theme with Glassmorphism
+ICP Processing Platform - Modern Clean Theme
 """
 
 import streamlit as st
@@ -27,631 +27,309 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Modern Dark Theme with Glassmorphism CSS
+# Modern Clean Theme CSS
 st.markdown("""
 <style>
     /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     
-    /* Main Theme - Dark Mode */
+    /* Main Theme - Clean Dark */
     .main {
-        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
-        color: #e2e8f0;
-        font-family: 'Poppins', sans-serif;
+        background: #0f1116;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
     }
     
     .stApp {
-        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+        background: #0f1116;
     }
     
-    /* Glassmorphism Effect */
-    .glass {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    }
-    
+    /* Clean Header - Adjusted positioning */
     .main-header {
-        font-size: 4rem;
-        font-weight: 900;
+        font-size: 2.5rem;
+        font-weight: 700;
         text-align: center;
-        margin-bottom: 2rem;
-        padding: 2.5rem;
-        font-family: 'Poppins', sans-serif;
-        background: linear-gradient(120deg, #00f5a0 0%, #00d9f5 25%, #007cf0 50%, #00d4ff 75%, #00f5a0 100%);
-        background-size: 400% 400%;
+        margin-bottom: 1.5rem;  /* Increased to push metrics down */
+        padding: 0.5rem;
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        animation: gradientShift 10s ease-in-out infinite;
-        border-radius: 20px;
-        position: relative;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        text-shadow: 0 0 15px rgba(0, 255, 200, 0.4);
-    }
-    
-    @keyframes gradientShift {
-        0% {
-            background-position: 0% 50%;
-        }
-        50% {
-            background-position: 100% 50%;
-        }
-        100% {
-            background-position: 0% 50%;
-        }
-    }
-    
-    .main-header::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: 25px;
-        padding: 3px;
-        background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe);
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        opacity: 0.6;
+        border-radius: 12px;
     }
     
     /* Section Headers */
     .section-header {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #f1f5f9;
-        margin: 2.5rem 0 1.5rem 0;
-        padding: 1.5rem;
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border-radius: 15px;
-        border-left: 5px solid #8b5cf6;
-        font-family: 'Poppins', sans-serif;
-        box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0.5rem 0 0.25rem 0;
+        padding: 0.25rem 0;
+        border-bottom: 2px solid #334155;
+        font-family: 'Inter', sans-serif;
     }
     
-    /* Enhanced Neon Metric Cards */
+    /* Clean Metric Cards - SPECIFIC ADJUSTMENTS FOR EXECUTIVE DASHBOARD */
     .metric-card {
-        background: rgba(15, 23, 42, 0.8);
-        padding: 2rem 1.5rem;
-        border-radius: 20px;
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
         color: #e2e8f0;
         text-align: center;
-        box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.2);
-        border: 1px solid rgba(139, 92, 246, 0.3);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        position: relative;
-        overflow: hidden;
-        backdrop-filter: blur(10px);
+        border: 1px solid #334155;
+        transition: all 0.3s ease;
+        margin: 0.75rem 0;  /* Added vertical margin to center them */
     }
     
-    .metric-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
-        transition: left 0.5s;
+    /* Specific targeting for the executive dashboard metrics */
+    .element-container:has(.metric-card) {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
     }
     
-    .metric-card:hover::before {
-        left: 100%;
+    /* Target the specific container that holds the 4 metric columns */
+    .row-widget.stColumns {
+        margin: 2rem 0 !important;  /* This centers the 4 blocks vertically */
+        padding: 1rem 0 !important;
     }
     
     .metric-card:hover {
-        transform: translateY(-10px) scale(1.02);
-        box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
-        border-color: #8b5cf6;
+        border-color: #6366f1;
+        transform: translateY(-2px);
     }
     
     .metric-card h3 {
-        font-size: 0.9rem;
-        font-weight: 600;
+        font-size: 0.85rem;
+        font-weight: 500;
         color: #94a3b8;
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.05em;
     }
     
     .metric-card h2 {
-        font-size: 2.8rem;
-        font-weight: 800;
+        font-size: 2rem;
+        font-weight: 700;
         margin: 0.5rem 0;
-        background: linear-gradient(135deg, #f1f5f9, #8b5cf6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-family: 'Poppins', sans-serif;
-    }
-    
-    .metric-card .trend {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-top: 0.8rem;
+        color: #f1f5f9;
+        font-family: 'Inter', sans-serif;
     }
     
     .trend-positive {
-        color: #34d399;
-        text-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        color: #10b981;
     }
     
     .trend-negative {
-        color: #f87171;
-        text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+        color: #ef4444;
     }
     
-    .trend-neutral {
-        color: #94a3b8;
-    }
-    
-    /* Specialized Glow Cards */
-    .approved-card {
-        border-color: rgba(52, 211, 153, 0.5);
-        box-shadow: 0 8px 32px 0 rgba(52, 211, 153, 0.2);
-    }
-    
-    .approved-card:hover {
-        box-shadow: 0 15px 40px rgba(52, 211, 153, 0.4);
-    }
-    
-    .rejected-card {
-        border-color: rgba(248, 113, 113, 0.5);
-        box-shadow: 0 8px 32px 0 rgba(248, 113, 113, 0.2);
-    }
-    
-    .rejected-card:hover {
-        box-shadow: 0 15px 40px rgba(248, 113, 113, 0.4);
-    }
-    
-    .processing-card {
-        border-color: rgba(251, 191, 36, 0.5);
-        box-shadow: 0 8px 32px 0 rgba(251, 191, 36, 0.2);
-    }
-    
-    .processing-card:hover {
-        box-shadow: 0 15px 40px rgba(251, 191, 36, 0.4);
-    }
-    
-    /* Upload Sections with Neon Border */
-    .upload-section {
-        background: rgba(15, 23, 42, 0.6);
-        padding: 2.5rem;
-        border-radius: 20px;
-        border: 2px solid rgba(139, 92, 246, 0.3);
-        margin: 1rem 0;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2);
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
-    }
-    
-    .upload-section:hover {
-        border-color: #8b5cf6;
-        box-shadow: 0 12px 40px rgba(139, 92, 246, 0.4);
-        transform: translateY(-5px);
-    }
-    
-    .upload-section h3 {
-        color: #f1f5f9;
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-    }
-    
-    .upload-section p {
-        color: #94a3b8;
-        font-size: 0.95rem;
-    }
-    
-    /* Robust Neon Buttons */
+    /* Clean Buttons */
     .stButton button {
-        background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+        background: #3b82f6;
         color: white;
         border: none;
-        padding: 1.2rem 2.5rem;
-        border-radius: 15px;
-        font-weight: 700;
-        font-size: 1.1rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.9rem;
         transition: all 0.3s ease;
-        box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        position: relative;
-        overflow: hidden;
         width: 100%;
-        margin: 0.5rem 0;
-    }
-    
-    .stButton button::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-        transition: left 0.5s;
-    }
-    
-    .stButton button:hover::before {
-        left: 100%;
+        margin: 0.25rem 0;
     }
     
     .stButton button:hover {
-        transform: translateY(-5px) scale(1.05);
-        box-shadow: 0 12px 35px rgba(139, 92, 246, 0.8);
-        background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+        background: #2563eb;
+        transform: translateY(-1px);
     }
     
-    /* Secondary Buttons */
-    .secondary-button {
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
-        box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5) !important;
+    /* Primary Button */
+    .primary-button {
+        background: #6366f1 !important;
     }
     
-    .secondary-button:hover {
-        background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%) !important;
-        box-shadow: 0 12px 35px rgba(59, 130, 246, 0.8) !important;
+    .primary-button:hover {
+        background: #4f46e5 !important;
     }
     
-    /* Success Buttons */
+    /* Success Button */
     .success-button {
-        background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
-        box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5) !important;
+        background: #10b981 !important;
     }
     
     .success-button:hover {
-        background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
-        box-shadow: 0 12px 35px rgba(16, 185, 129, 0.8) !important;
+        background: #059669 !important;
     }
     
-    /* Warning Buttons */
-    .warning-button {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-        box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5) !important;
-    }
-    
-    .warning-button:hover {
-        background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%) !important;
-        box-shadow: 0 12px 35px rgba(245, 158, 11, 0.8) !important;
-    }
-    
-    /* Sidebar - Dark Glass */
+    /* Sidebar - Clean */
     .sidebar-header {
-        background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-        padding: 2.5rem 1.5rem;
-        border-radius: 0 0 25px 25px;
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        padding: 1.5rem;
+        border-radius: 0 0 12px 12px;
         text-align: center;
-        margin-bottom: 2rem;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .sidebar-header::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-        animation: pulse 4s ease-in-out infinite;
-    }
-    
-    @keyframes pulse {
-        0%, 100% { transform: scale(1); opacity: 0.5; }
-        50% { transform: scale(1.1); opacity: 0.8; }
+        margin-bottom: 1.5rem;
     }
     
     .sidebar-header h2 {
         color: white;
-        font-size: 1.8rem;
-        font-weight: 800;
+        font-size: 1.3rem;
+        font-weight: 600;
         margin: 0;
-        font-family: 'Poppins', sans-serif;
-        position: relative;
-        z-index: 1;
-    }
-    
-    .sidebar-header p {
-        color: #fce7f3;
-        font-size: 1rem;
-        margin: 0.8rem 0 0 0;
-        opacity: 0.95;
-        position: relative;
-        z-index: 1;
+        font-family: 'Inter', sans-serif;
     }
     
     /* Navigation Pills */
     .stRadio > div {
         flex-direction: column;
-        gap: 0.8rem;
+        gap: 0.5rem;
     }
     
     .stRadio > div > label {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 2px solid rgba(139, 92, 246, 0.2) !important;
-        border-radius: 15px !important;
-        padding: 1.2rem !important;
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 8px !important;
+        padding: 0.75rem !important;
         color: #94a3b8 !important;
         transition: all 0.3s ease !important;
-        margin-bottom: 0.5rem !important;
-        font-weight: 600 !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        backdrop-filter: blur(5px);
+        margin-bottom: 0.25rem !important;
+        font-weight: 500 !important;
     }
     
     .stRadio > div > label:hover {
-        border-color: #8b5cf6 !important;
+        border-color: #6366f1 !important;
         color: #f1f5f9 !important;
-        transform: translateX(8px);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
     }
     
     .stRadio > div > label[data-baseweb="radio"]:first-child {
-        background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%) !important;
+        background: #6366f1 !important;
         color: white !important;
         border: none !important;
-        box-shadow: 0 6px 25px rgba(139, 92, 246, 0.4) !important;
     }
     
-    /* Dataframes and Tables */
-    .dataframe {
-        background: rgba(15, 23, 42, 0.8) !important;
-        border-radius: 15px !important;
-        border: 1px solid rgba(139, 92, 246, 0.3) !important;
-        color: #e2e8f0 !important;
-    }
-    
-    /* Progress bars - Neon */
-    .stProgress > div > div > div {
-        background: linear-gradient(90deg, #8b5cf6, #ec4899, #f59e0b);
-        box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
-    }
-    
-    /* Expanders - Glass Effect */
-    .streamlit-expanderHeader {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 1px solid rgba(139, 92, 246, 0.3) !important;
-        border-radius: 15px !important;
-        color: #f1f5f9 !important;
-        font-weight: 600 !important;
-        backdrop-filter: blur(10px);
-    }
-    
-    .streamlit-expanderHeader:hover {
-        border-color: #8b5cf6 !important;
-        box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
-    }
-    
-    /* Select boxes - Dark Glass */
-    .stSelectbox > div > div {
-        background: rgba(15, 23, 42, 0.8) !important;
-        border: 1px solid rgba(139, 92, 246, 0.3) !important;
-        border-radius: 12px !important;
-        color: #e2e8f0 !important;
-        backdrop-filter: blur(10px);
-    }
-    
-    .stSelectbox label {
-        color: #94a3b8 !important;
-        font-weight: 600 !important;
-        font-size: 0.95rem !important;
-    }
-    
-    /* File uploader - Neon Border */
-    .stFileUploader > div > div {
-        background: rgba(15, 23, 42, 0.6) !important;
-        border: 2px dashed rgba(139, 92, 246, 0.5) !important;
-        border-radius: 15px !important;
-        color: #94a3b8 !important;
-        backdrop-filter: blur(10px);
+    /* Upload Sections */
+    .upload-section {
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        margin: 1rem 0;
         transition: all 0.3s ease;
     }
     
-    .stFileUploader > div > div:hover {
-        border-color: #8b5cf6 !important;
-        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    .upload-section:hover {
+        border-color: #6366f1;
     }
     
-    /* Custom scrollbar - Neon */
-    ::-webkit-scrollbar {
-        width: 8px;
+    /* Dataframes */
+    .dataframe {
+        background: #1e293b !important;
+        border-radius: 8px !important;
+        border: 1px solid #334155 !important;
+        color: #e2e8f0 !important;
     }
     
-    ::-webkit-scrollbar-track {
-        background: rgba(15, 23, 42, 0.8);
+    /* Progress bars */
+    .stProgress > div > div > div {
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
     }
     
-    ::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, #8b5cf6, #ec4899);
-        border-radius: 10px;
-    }
-    
-    ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, #a78bfa, #f472b6);
-    }
-    
-    /* Chart container - Glass */
+    /* Chart container */
     .chart-container {
-        background: rgba(15, 23, 42, 0.6);
-        padding: 2rem;
-        border-radius: 20px;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2);
-        border: 1px solid rgba(139, 92, 246, 0.2);
-        margin-bottom: 2rem;
-        backdrop-filter: blur(10px);
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        margin-bottom: 1.5rem;
     }
     
-    /* Info boxes - Neon accents */
-    .stInfo {
-        background: rgba(59, 130, 246, 0.1) !important;
-        border-left: 4px solid #3b82f6 !important;
-        color: #93c5fd !important;
+    /* Horizontal Navigation */
+    .horizontal-nav {
+        background: #1e293b;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.5rem;
+        border: 1px solid #334155;
+        display: flex;
+        gap: 0.5rem;
     }
     
-    .stSuccess {
-        background: rgba(52, 211, 153, 0.1) !important;
-        border-left: 4px solid #34d399 !important;
-        color: #6ee7b7 !important;
-    }
-    
-    .stWarning {
-        background: rgba(251, 191, 36, 0.1) !important;
-        border-left: 4px solid #fbbf24 !important;
-        color: #fcd34d !important;
-    }
-    
-    .stError {
-        background: rgba(248, 113, 113, 0.1) !important;
-        border-left: 4px solid #f87171 !important;
-        color: #fca5a5 !important;
-    }
-    
-    /* Metrics styling */
-    [data-testid="stMetricValue"] {
-        color: #f1f5f9;
-        font-size: 2rem;
-        font-weight: 700;
-    }
-    
-    [data-testid="stMetricLabel"] {
+    .nav-button {
+        background: transparent;
+        border: none;
         color: #94a3b8;
-        font-size: 0.9rem;
-        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        flex: 1;
+        text-align: center;
     }
     
-    /* Dashboard specific */
-    .dashboard-header {
-        background: rgba(15, 23, 42, 0.8);
-        padding: 2rem;
-        border-radius: 20px;
-        margin-bottom: 2rem;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2);
-        border: 1px solid rgba(139, 92, 246, 0.3);
-        backdrop-filter: blur(10px);
+    .nav-button:hover {
+        background: #334155;
+        color: #f1f5f9;
+    }
+    
+    .nav-button.active {
+        background: #6366f1;
+        color: white;
+    }
+    
+    /* Status items */
+    .status-item {
+        background: #1e293b;
+        padding: 0.75rem;
+        border-radius: 8px;
+        margin: 0.5rem 0;
+        border: 1px solid #334155;
+        font-size: 0.9rem;
     }
     
     /* Combination header */
     .combination-header {
-        background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-        padding: 2rem;
-        border-radius: 20px;
-        margin: 2rem 0;
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin: 1.5rem 0;
         text-align: center;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .combination-header::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-        animation: rotate 10s linear infinite;
-    }
-    
-    @keyframes rotate {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
+        border: 1px solid #334155;
     }
     
     .combination-header h2 {
         color: white;
         margin: 0;
-        font-size: 1.8rem;
-        position: relative;
-        z-index: 1;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        font-size: 1.3rem;
     }
     
-    /* Export Section Styles */
+    /* Export sections */
     .export-section {
-        background: rgba(15, 23, 42, 0.7);
-        padding: 2rem;
-        border-radius: 20px;
-        margin: 1.5rem 0;
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2);
-        border: 1px solid rgba(139, 92, 246, 0.3);
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
+        background: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin: 1rem 0;
+        border: 1px solid #334155;
     }
     
-    .export-section:hover {
-        border-color: #8b5cf6;
-        box-shadow: 0 12px 40px rgba(139, 92, 246, 0.4);
-        transform: translateY(-3px);
-    }
-    
-    .export-section h3 {
-        color: #f1f5f9;
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-        border-bottom: 2px solid rgba(139, 92, 246, 0.5);
-        padding-bottom: 0.5rem;
-    }
-    
-    /* Download button styling */
-    .download-btn {
-        background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
-        color: white !important;
-        border: none !important;
-        padding: 1rem 2rem !important;
-        border-radius: 12px !important;
-        font-weight: 600 !important;
-        transition: all 0.3s ease !important;
-        box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4) !important;
-        width: 100% !important;
-        margin: 0.5rem 0 !important;
-    }
-    
-    .download-btn:hover {
-        transform: translateY(-3px) scale(1.03) !important;
-        box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6) !important;
-        background: linear-gradient(135deg, #34d399 0%, #059669 100%) !important;
-    }
-    
-    /* Robust Dashboard Grid */
+    /* Dashboard grid */
     .dashboard-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
-        margin: 2rem 0;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
     }
     
-    .dashboard-card {
-        background: rgba(15, 23, 42, 0.7);
-        padding: 2rem;
-        border-radius: 20px;
-        border: 1px solid rgba(139, 92, 246, 0.3);
-        box-shadow: 0 8px 32px rgba(139, 92, 246, 0.2);
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
     }
     
-    .dashboard-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
-        border-color: #8b5cf6;
+    ::-webkit-scrollbar-track {
+        background: #1e293b;
     }
     
-    .dashboard-card h4 {
-        color: #f1f5f9;
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-        font-weight: 700;
-    }
-    
-    .dashboard-card p {
-        color: #94a3b8;
-        font-size: 0.95rem;
-        line-height: 1.6;
+    ::-webkit-scrollbar-thumb {
+        background: #6366f1;
+        border-radius: 3px;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -902,18 +580,20 @@ class DashboardAnalyzer:
                 return sorted(countries)
         return []
 
-    def get_top_titles_for_combination(self, category, tier, country):
-        """Get top 20 titles for a specific category, tier, and country combination"""
+    def get_top_titles_for_combination(self, category, tier, country, limit=20):
+        """Get top titles for a specific category, tier, and country combination"""
         category_files_data = self.platform.get_approved_files_by_category(category)
         
         if category_files_data.empty:
             return pd.DataFrame()
         
+        # Apply filters
         filtered_data = category_files_data[
             (category_files_data['category'] == category) &
             (category_files_data['icp_tier'] == tier)
         ]
         
+        # Apply country filter (check both country and normalized_region columns)
         country_filter = (
             filtered_data['country'].str.contains(country, case=False, na=False) |
             filtered_data.get('normalized_region', '').str.contains(country, case=False, na=False)
@@ -923,10 +603,15 @@ class DashboardAnalyzer:
         if filtered_data.empty or 'title' not in filtered_data.columns:
             return pd.DataFrame()
         
-        title_counts = filtered_data['title'].value_counts().head(20).reset_index()
+        # Get top titles with limit - THIS ENSURES ONLY TOP 20 FOR CHART
+        title_counts = filtered_data['title'].value_counts().head(limit).reset_index()
         title_counts.columns = ['Job Title', 'Count']
         
         return title_counts
+
+    def get_all_titles_for_combination(self, category, tier, country):
+        """Get ALL titles for a specific category, tier, and country combination"""
+        return self.get_top_titles_for_combination(category, tier, country, limit=None)
 
     def get_rejected_categories(self):
         """Get list of categories that have rejected data"""
@@ -955,7 +640,7 @@ class DashboardAnalyzer:
         else:
             return []
 
-    def get_rejected_title_analysis(self, category=None, country=None):
+    def get_rejected_title_analysis(self, category=None, country=None, limit=20):
         """Get rejected title analysis with optional category and country filters"""
         try:
             if category:
@@ -985,7 +670,10 @@ class DashboardAnalyzer:
             analysis_results = {}
             
             if category and country:
-                top_titles = rejected_data['title'].value_counts().head(15).reset_index()
+                if limit:
+                    top_titles = rejected_data['title'].value_counts().head(limit).reset_index()
+                else:
+                    top_titles = rejected_data['title'].value_counts().reset_index()
                 top_titles.columns = ['Job Title', 'Count']
                 analysis_results[f"{category} - {country}"] = {
                     'total_contacts': len(rejected_data),
@@ -1000,7 +688,10 @@ class DashboardAnalyzer:
                     for country_name in country_counts.index:
                         if country_name.lower() != 'nan' and country_name.strip() != '':
                             country_data = rejected_data[rejected_data['normalized_region'] == country_name]
-                            top_titles = country_data['title'].value_counts().head(10).reset_index()
+                            if limit:
+                                top_titles = country_data['title'].value_counts().head(limit).reset_index()
+                            else:
+                                top_titles = country_data['title'].value_counts().reset_index()
                             top_titles.columns = ['Job Title', 'Count']
                             analysis_results[country_name] = {
                                 'total_contacts': len(country_data),
@@ -1012,9 +703,13 @@ class DashboardAnalyzer:
             st.error(f"Error in rejected title analysis: {str(e)}")
             return {}
 
+    def get_all_rejected_titles(self, category=None, country=None):
+        """Get ALL rejected titles without limit"""
+        return self.get_rejected_title_analysis(category, country, limit=None)
+
     def display_executive_summary(self):
-        """Display modern executive summary with dark theme"""
-        st.markdown('<div class="section-header">🌟 Executive Command Center</div>', unsafe_allow_html=True)
+        """Display modern executive summary"""
+        st.markdown('<div class="section-header">📊 Executive Dashboard</div>', unsafe_allow_html=True)
         
         # Calculate metrics
         total_approved = pd.to_numeric(self.approved_df['total_contacts'], errors='coerce').sum() if not self.approved_df.empty else 0
@@ -1022,117 +717,58 @@ class DashboardAnalyzer:
         total_contacts = total_approved + total_rejected
         approval_rate = (total_approved / total_contacts * 100) if total_contacts > 0 else 0
         
-        prev_approved = total_approved * 0.95
-        prev_rejected = total_rejected * 1.04
-        prev_total = prev_approved + prev_rejected
-        
-        approved_change = ((total_approved - prev_approved) / prev_approved * 100) if prev_approved > 0 else 0
-        rejected_change = ((total_rejected - prev_rejected) / prev_rejected * 100) if prev_rejected > 0 else 0
-        total_change = ((total_contacts - prev_total) / prev_total * 100) if prev_total > 0 else 0
-        
-        # Neon metric cards
+        # Clean metric cards
         col1, col2, col3, col4 = st.columns(4)
         
         with col1:
-            trend_icon = "🚀" if total_change >= 0 else "📉"
-            trend_class = "trend-positive" if total_change >= 0 else "trend-negative"
             st.markdown(f"""
             <div class="metric-card">
-                <h3>⚡ Total Processed</h3>
+                <h3>Total Processed</h3>
                 <h2>{total_contacts:,}</h2>
-                <div class="trend {trend_class}">
-                    {trend_icon} {total_change:+.1f}%<br>
-                    <small>vs previous period</small>
-                </div>
             </div>
             """, unsafe_allow_html=True)
         
         with col2:
-            trend_icon = "✨" if approved_change >= 0 else "📉"
-            trend_class = "trend-positive" if approved_change >= 0 else "trend-negative"
             st.markdown(f"""
-            <div class="metric-card approved-card">
-                <h3>✅ Approved</h3>
+            <div class="metric-card">
+                <h3>Approved</h3>
                 <h2>{total_approved:,}</h2>
-                <div class="trend {trend_class}">
-                    {trend_icon} {approved_change:+.1f}%<br>
-                    <small>vs previous period</small>
-                </div>
             </div>
             """, unsafe_allow_html=True)
         
         with col3:
-            trend_icon = "⚠️" if rejected_change >= 0 else "📉"
-            trend_class = "trend-negative" if rejected_change >= 0 else "trend-positive"
             st.markdown(f"""
-            <div class="metric-card rejected-card">
-                <h3>❌ Rejected</h3>
+            <div class="metric-card">
+                <h3>Rejected</h3>
                 <h2>{total_rejected:,}</h2>
-                <div class="trend {trend_class}">
-                    {trend_icon} {rejected_change:+.1f}%<br>
-                    <small>vs previous period</small>
-                </div>
             </div>
             """, unsafe_allow_html=True)
         
         with col4:
-            prev_rate = (prev_approved / prev_total * 100) if prev_total > 0 else 0
-            rate_change = approval_rate - prev_rate
-            trend_icon = "💎" if rate_change >= 0 else "📉"
-            trend_class = "trend-positive" if rate_change >= 0 else "trend-negative"
             st.markdown(f"""
             <div class="metric-card">
-                <h3>🎯 Success Rate</h3>
+                <h3>Success Rate</h3>
                 <h2>{approval_rate:.1f}%</h2>
-                <div class="trend {trend_class}">
-                    {trend_icon} {rate_change:+.1f}%<br>
-                    <small>vs previous period</small>
-                </div>
             </div>
             """, unsafe_allow_html=True)
         
         st.markdown("---")
         
-        # Robust Dashboard Grid
-        st.markdown("### 📊 Data Intelligence Hub")
+        # Data Overview - Single Pie Chart
+        st.markdown("### 📈 Data Overview")
+        self.create_data_overview_pie_chart(total_approved, total_rejected)
+        
+        # Category Charts
         col1, col2 = st.columns(2)
         
         with col1:
-            self.create_neon_pie_chart(total_approved, total_rejected)
+            self.create_clean_approved_category_chart()
         
         with col2:
-            self.create_neon_category_chart()
-        
-        # # Additional Dashboard Cards
-        # st.markdown("Performance Insights")
-        # col1, col2, col3 = st.columns(3)
-        
-        # with col1:
-        #     st.markdown("""
-        #     <div class="dashboard-card">
-        #         <h4>📈 Data Quality</h4>
-        #         <p>Real-time monitoring of data integrity and processing accuracy across all sources.</p>
-        #     </div>
-        #     """, unsafe_allow_html=True)
-        
-        # with col2:
-        #     st.markdown("""
-        #     <div class="dashboard-card">
-        #         <h4>🔍 Pattern Recognition</h4>
-        #         <p>Advanced algorithms detecting trends and anomalies in your ICP matching process.</p>
-        #     </div>
-        #     """, unsafe_allow_html=True)
-        
-        # with col3:
-        #     st.markdown("""
-        #     <div class="dashboard-card">
-        #         <h4>⚡ Processing Speed</h4>
-        #         <p>Optimized pipeline handling thousands of records with sub-second response times.</p>
-        #     </div>
-        #     """, unsafe_allow_html=True)
+            self.create_clean_rejected_category_chart()
 
-    def create_neon_pie_chart(self, total_approved, total_rejected):
-        """Create neon-styled pie chart"""
+    def create_data_overview_pie_chart(self, total_approved, total_rejected):
+        """Create single data overview pie chart"""
         if total_approved == 0 and total_rejected == 0:
             st.info("No data available for visualization")
             return
@@ -1142,13 +778,13 @@ class DashboardAnalyzer:
         fig.add_trace(go.Pie(
             labels=['Approved', 'Rejected'],
             values=[total_approved, total_rejected],
-            hole=0.65,
-            marker_colors=['#34d399', '#f87171'],
-            textinfo='label+percent',
+            hole=0.5,
+            marker_colors=['#10b981', '#ef4444'],
+            textinfo='label+percent+value',
             textposition='inside',
             hoverinfo='label+value+percent',
-            textfont=dict(size=16, color='white', family='Poppins'),
-            marker=dict(line=dict(color='#0f172a', width=3))
+            textfont=dict(size=14, color='white', family='Inter'),
+            marker=dict(line=dict(color='#1e293b', width=2))
         ))
         
         fig.update_layout(
@@ -1156,20 +792,20 @@ class DashboardAnalyzer:
             showlegend=False,
             plot_bgcolor='rgba(0,0,0,0)',
             paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#e2e8f0', family='Poppins'),
+            font=dict(color='#e2e8f0', family='Inter'),
             annotations=[dict(
-                text=f'<b>Total</b><br>{total_approved + total_rejected:,}',
+                text=f'Total<br>{total_approved + total_rejected:,}',
                 x=0.5, y=0.5,
-                font=dict(size=20, color='#f1f5f9', family='Poppins'),
+                font=dict(size=16, color='#f1f5f9', family='Inter'),
                 showarrow=False
             )],
-            margin=dict(t=50, b=50, l=50, r=50)
+            margin=dict(t=30, b=30, l=30, r=30)
         )
         
         st.plotly_chart(fig, use_container_width=True)
 
-    def create_neon_category_chart(self):
-        """Create neon category performance chart"""
+    def create_clean_approved_category_chart(self):
+        """Create clean category performance chart for approved data"""
         if not self.approved_df.empty:
             approved_numeric = self.approved_df.copy()
             approved_numeric['total_contacts'] = pd.to_numeric(approved_numeric['total_contacts'], errors='coerce')
@@ -1178,40 +814,89 @@ class DashboardAnalyzer:
             
             fig = go.Figure()
             
-            colors = ['#8b5cf6', '#ec4899', '#f59e0b', '#34d399', '#3b82f6']
+            colors = ['#6366f1', '#8b5cf6', '#ec4899', '#10b981', '#3b82f6']
             bar_colors = [colors[i % len(colors)] for i in range(len(category_performance))]
             
             fig.add_trace(go.Bar(
                 y=category_performance.index,
                 x=category_performance.values,
                 orientation='h',
-                marker=dict(
-                    color=bar_colors,
-                    line=dict(color='rgba(255,255,255,0.3)', width=2)
-                ),
-                opacity=0.9,
+                marker=dict(color=bar_colors),
+                opacity=0.8,
                 hovertemplate='<b>%{y}</b><br>Contacts: %{x:,}<extra></extra>'
             ))
             
             fig.update_layout(
                 height=400,
-                title='',
+                title='Approved by Category',
                 xaxis_title='Approved Contacts',
                 yaxis_title='',
                 plot_bgcolor='rgba(0,0,0,0)',
                 paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#e2e8f0', family='Poppins'),
-                xaxis=dict(showgrid=True, gridcolor='rgba(139, 92, 246, 0.2)'),
+                font=dict(color='#e2e8f0', family='Inter'),
+                xaxis=dict(showgrid=True, gridcolor='#334155'),
                 yaxis=dict(showgrid=False)
             )
             
             st.plotly_chart(fig, use_container_width=True)
         else:
-            st.info("No category data available")
+            st.info("No approved category data available")
+
+    def create_clean_rejected_category_chart(self):
+        """Create clean category performance chart for rejected data"""
+        status = self.platform.get_processing_status()
+        rejected_categories = status.get("rejected_categories", [])
+        
+        if not rejected_categories:
+            st.info("No rejected category data available")
+            return
+        
+        # Calculate rejected counts by category
+        rejected_by_category = {}
+        for category in rejected_categories:
+            category_data = self.platform.get_rejected_files_by_category(category)
+            rejected_by_category[category] = len(category_data) if not category_data.empty else 0
+        
+        if not any(rejected_by_category.values()):
+            st.info("No rejected data available by category")
+            return
+        
+        # Sort categories by count
+        sorted_categories = sorted(rejected_by_category.items(), key=lambda x: x[1])
+        categories = [item[0] for item in sorted_categories]
+        counts = [item[1] for item in sorted_categories]
+        
+        fig = go.Figure()
+        
+        colors = ['#ef4444', '#f87171', '#fca5a5', '#fecaca', '#fee2e2']
+        bar_colors = [colors[i % len(colors)] for i in range(len(categories))]
+        
+        fig.add_trace(go.Bar(
+            y=categories,
+            x=counts,
+            orientation='h',
+            marker=dict(color=bar_colors),
+            opacity=0.8,
+            hovertemplate='<b>%{y}</b><br>Rejected: %{x:,}<extra></extra>'
+        ))
+        
+        fig.update_layout(
+            height=400,
+            title='Rejected by Category',
+            xaxis_title='Rejected Contacts',
+            yaxis_title='',
+            plot_bgcolor='rgba(0,0,0,0)',
+            paper_bgcolor='rgba(0,0,0,0)',
+            font=dict(color='#e2e8f0', family='Inter'),
+            xaxis=dict(showgrid=True, gridcolor='#334155'),
+            yaxis=dict(showgrid=False)
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
 
     def display_approved_analysis(self):
-        """Display modern approved analysis"""
-        st.markdown('<div class="section-header">✅ Approved Intelligence Hub</div>', unsafe_allow_html=True)
+        """Display approved analysis"""
+        st.markdown('<div class="section-header">✅ Approved Analysis</div>', unsafe_allow_html=True)
         
         if self.approved_df.empty:
             st.info("No approved data available for analysis")
@@ -1228,16 +913,16 @@ class DashboardAnalyzer:
         total_approved = approved_numeric['total_contacts'].sum()
         
         col1, col2, col3 = st.columns(3)
-        col1.metric("💎 Approved Contacts", f"{int(total_approved):,}")
-        col2.metric("📂 Categories", len(categories))
-        col3.metric("🏆 Unique Titles", f"{approved_numeric['unique_titles'].astype(float).sum():,}")
+        col1.metric("Approved Contacts", f"{int(total_approved):,}")
+        col2.metric("Categories", len(categories))
+        col3.metric("Unique Titles", f"{approved_numeric['unique_titles'].astype(float).sum():,}")
 
-        st.markdown("### 🔍 Drill-down Intelligence")
+        st.markdown("### 🔍 Drill-down Analysis")
         col1, col2, col3 = st.columns(3)
         
         with col1:
             selected_category = st.selectbox(
-                "📂 Category",
+                "Category",
                 categories,
                 help="Select ICP category",
                 key="approved_category"
@@ -1247,35 +932,35 @@ class DashboardAnalyzer:
             if selected_category:
                 tiers = self.get_tiers_for_category(selected_category)
                 selected_tier = st.selectbox(
-                    "🎯 Tier",
+                    "Tier",
                     tiers,
                     help="Select tier level",
                     key="approved_tier"
                 )
             else:
                 selected_tier = None
-                st.selectbox("🎯 Tier", [], key="approved_tier_empty")
+                st.selectbox("Tier", [], key="approved_tier_empty")
         
         with col3:
             if selected_category and selected_tier:
                 countries = self.get_countries_for_category_tier(selected_category, selected_tier)
                 selected_country = st.selectbox(
-                    "🌍 Country",
+                    "Country",
                     countries,
                     help="Select country/region",
                     key="approved_country"
                 )
             else:
                 selected_country = None
-                st.selectbox("🌍 Country", [], key="approved_country_empty")
+                st.selectbox("Country", [], key="approved_country_empty")
 
         if selected_category and selected_tier and selected_country:
-            self.display_neon_combination_dashboard(selected_category, selected_tier, selected_country)
+            self.display_combination_dashboard(selected_category, selected_tier, selected_country)
         else:
-            st.info("🔍 Select a Category, Tier, and Country to view detailed analysis")
+            st.info("Select a Category, Tier, and Country to view detailed analysis")
 
-    def display_neon_combination_dashboard(self, category, tier, country):
-        """Display neon combination dashboard"""
+    def display_combination_dashboard(self, category, tier, country):
+        """Display combination dashboard"""
         st.markdown(f"""
         <div class="combination-header">
             <h2>📊 {category} • {tier.upper()} • {country}</h2>
@@ -1298,49 +983,46 @@ class DashboardAnalyzer:
             
             col1, col2, col3 = st.columns(3)
             with col1:
-                st.metric("💼 Total Contacts", f"{total_contacts:,}")
+                st.metric("Total Contacts", f"{total_contacts:,}")
             with col2:
-                st.metric("📋 Unique Titles", f"{int(unique_titles):,}")
+                st.metric("Unique Titles", f"{int(unique_titles):,}")
             with col3:
-                st.metric("🎯 Combination", f"{category[:15]}...")
+                st.metric("Combination", f"{category[:15]}...")
         
-        top_titles = self.get_top_titles_for_combination(category, tier, country)
+        # Show top 20 titles in chart - THIS IS NOW CORRECTLY LIMITED TO 20
+        top_titles = self.get_top_titles_for_combination(category, tier, country, limit=20)
         
         if not top_titles.empty:
+            # Create the bar chart with top 20 titles
             fig = go.Figure()
-            
-            colors_gradient = ['#8b5cf6', '#a78bfa', '#c4b5fd', '#ddd6fe']
-            bar_colors = [colors_gradient[i % len(colors_gradient)] for i in range(len(top_titles))]
             
             fig.add_trace(go.Bar(
                 y=top_titles['Job Title'],
                 x=top_titles['Count'],
                 orientation='h',
-                marker=dict(
-                    color=bar_colors,
-                    line=dict(color='rgba(255,255,255,0.3)', width=2)
-                ),
-                opacity=0.9,
+                marker=dict(color='#6366f1', opacity=0.8),
                 hovertemplate='<b>%{y}</b><br>Count: %{x}<extra></extra>'
             ))
             
             fig.update_layout(
                 height=500,
-                title='',
+                title='Top 20 Job Titles',  # Added title to clarify
                 xaxis_title='Number of Contacts',
                 yaxis_title='',
                 plot_bgcolor='rgba(0,0,0,0)',
                 paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#e2e8f0', family='Poppins'),
-                xaxis=dict(showgrid=True, gridcolor='rgba(139, 92, 246, 0.2)'),
+                font=dict(color='#e2e8f0', family='Inter'),
+                xaxis=dict(showgrid=True, gridcolor='#334155'),
                 yaxis=dict(showgrid=False, categoryorder='total ascending')
             )
             
             st.plotly_chart(fig, use_container_width=True)
             
-            with st.expander("📊 View Data Table", expanded=False):
+            # Show ALL titles in the data table (collapsed by default)
+            all_titles = self.get_all_titles_for_combination(category, tier, country)
+            with st.expander("📋 View Complete Data Table", expanded=False):
                 st.dataframe(
-                    top_titles,
+                    all_titles,
                     use_container_width=True,
                     height=400
                 )
@@ -1348,8 +1030,8 @@ class DashboardAnalyzer:
             st.info("No title data available for this combination")
 
     def display_rejected_analysis(self):
-        """Display neon rejected analysis"""
-        st.markdown('<div class="section-header">❌ Rejected Intelligence Hub</div>', unsafe_allow_html=True)
+        """Display rejected analysis"""
+        st.markdown('<div class="section-header">❌ Rejected Analysis</div>', unsafe_allow_html=True)
         
         if self.rejected_df.empty:
             st.info("No rejected data available for analysis")
@@ -1362,7 +1044,7 @@ class DashboardAnalyzer:
         
         with col1:
             selected_category = st.selectbox(
-                "📂 Category",
+                "Category",
                 ["All"] + rejected_categories,
                 help="Select category for rejected analysis",
                 key="rejected_category"
@@ -1372,19 +1054,20 @@ class DashboardAnalyzer:
             if selected_category and selected_category != "All":
                 countries = self.get_rejected_countries_for_category(selected_category)
                 selected_country = st.selectbox(
-                    "🌍 Country",
+                    "Country",
                     ["All"] + countries,
                     help="Select country for rejected analysis",
                     key="rejected_country"
                 )
             else:
                 selected_country = "All"
-                st.selectbox("🌍 Country", ["All"], key="rejected_country_all")
+                st.selectbox("Country", ["All"], key="rejected_country_all")
 
         category_filter = None if selected_category == "All" else selected_category
         country_filter = None if selected_country == "All" else selected_country
         
-        rejected_analysis = self.get_rejected_title_analysis(category_filter, country_filter)
+        # Show top 20 in charts
+        rejected_analysis = self.get_rejected_title_analysis(category_filter, country_filter, limit=20)
         
         if not rejected_analysis:
             st.info("No rejected data available for the selected filters")
@@ -1398,90 +1081,114 @@ class DashboardAnalyzer:
                 if not top_titles.empty:
                     fig = go.Figure()
                     
-                    colors_gradient = ['#f87171', '#fca5a5', '#fecaca', '#fee2e2']
-                    bar_colors = [colors_gradient[i % len(colors_gradient)] for i in range(len(top_titles))]
-                    
                     fig.add_trace(go.Bar(
                         y=top_titles['Job Title'],
                         x=top_titles['Count'],
                         orientation='h',
-                        marker=dict(
-                            color=bar_colors,
-                            line=dict(color='rgba(255,255,255,0.3)', width=2)
-                        ),
-                        opacity=0.9,
+                        marker=dict(color='#ef4444', opacity=0.7),
                         hovertemplate='<b>%{y}</b><br>Count: %{x}<extra></extra>'
                     ))
                     
                     fig.update_layout(
-                        height=400,
-                        title=f'Top Rejected Titles',
+                        height=500,
+                        title=f'Top 20 Rejected Titles',
                         xaxis_title='Number of Contacts',
                         yaxis_title='',
                         plot_bgcolor='rgba(0,0,0,0)',
                         paper_bgcolor='rgba(0,0,0,0)',
-                        font=dict(color='#e2e8f0', family='Poppins'),
-                        xaxis=dict(showgrid=True, gridcolor='rgba(248, 113, 113, 0.2)'),
+                        font=dict(color='#e2e8f0', family='Inter'),
+                        xaxis=dict(showgrid=True, gridcolor='#334155'),
                         yaxis=dict(showgrid=False, categoryorder='total ascending')
                     )
                     
                     st.plotly_chart(fig, use_container_width=True)
                     
-                    st.markdown("#### 📋 Data Table")
-                    st.dataframe(
-                        top_titles,
-                        use_container_width=True,
-                        height=300
-                    )
+                    # Show ALL titles in the data table (collapsed by default)
+                    all_rejected_titles = self.get_all_rejected_titles(category_filter, country_filter)
+                    if key in all_rejected_titles:
+                        with st.expander("📋 View Complete Data Table", expanded=False):
+                            st.dataframe(
+                                all_rejected_titles[key]['top_titles'],
+                                use_container_width=True,
+                                height=400
+                            )
 
 def main():
     """Main application"""
+    # Initialize session state for navigation
+    if 'current_section' not in st.session_state:
+        st.session_state.current_section = "home"
+    
     st.markdown('<div class="main-header">ICP Analytics Pro</div>', unsafe_allow_html=True)
     
     platform = ICPProcessingPlatform()
     analyzer = DashboardAnalyzer(platform)
     
+    # Horizontal Navigation Bar with proper session state handling
+    st.markdown('<div class="horizontal-nav">', unsafe_allow_html=True)
+    
+    col1, col2, col3, col4, col5 = st.columns(5)
+    
+    with col1:
+        if st.button("🏠 Dashboard", use_container_width=True, type="primary" if st.session_state.current_section == "home" else "secondary"):
+            st.session_state.current_section = "home"
+            st.rerun()
+    
+    with col2:
+        if st.button("📤 Upload & Process", use_container_width=True, type="primary" if st.session_state.current_section == "upload_process" else "secondary"):
+            st.session_state.current_section = "upload_process"
+            st.rerun()
+    
+    with col3:
+        if st.button("✅ Approved Data", use_container_width=True, type="primary" if st.session_state.current_section == "approved" else "secondary"):
+            st.session_state.current_section = "approved"
+            st.rerun()
+    
+    with col4:
+        if st.button("❌ Rejected Data", use_container_width=True, type="primary" if st.session_state.current_section == "rejected" else "secondary"):
+            st.session_state.current_section = "rejected"
+            st.rerun()
+    
+    with col5:
+        if st.button("📥 Export Files", use_container_width=True, type="primary" if st.session_state.current_section == "export" else "secondary"):
+            st.session_state.current_section = "export"
+            st.rerun()
+    
+    st.markdown('</div>', unsafe_allow_html=True)
+    
+    # Left Sidebar with System Status
     with st.sidebar:
         st.markdown("""
         <div class="sidebar-header">
             <h2>🎯 ICP Analytics</h2>
-            <p>Next-Gen Intelligence</p>
         </div>
         """, unsafe_allow_html=True)
         
-        st.markdown("### 🚀 Navigation")
-        sections = [
-            "🏠 Home",
-            "📤 Upload Files", 
-            "⚙️ Process Files",
-            "✅ Approved Data",
-            "❌ Rejected Data",
-            "📥 Export Files"
-        ]
-        selected_section = st.radio("", sections, label_visibility="collapsed")
-        
-        st.markdown("---")
-        st.markdown("### 📊 System Status")
+        st.markdown("### System Status")
         status = platform.get_processing_status()
-        st.write(f"🔷 LinkedIn: {status['linkedin_files']}")
-        st.write(f"🔷 Seamless: {status['seamless_files']}")
-        st.write(f"🔷 Cleaned: {status['cleaned_files']}")
-        st.write(f"✅ Approved: {len(status['approved_categories'])}")
-        st.write(f"❌ Rejected: {len(status['rejected_categories'])}")
         
+        st.markdown('<div class="status-item">📊 LinkedIn Files: {}</div>'.format(status['linkedin_files']), unsafe_allow_html=True)
+        st.markdown('<div class="status-item">🔗 Seamless Files: {}</div>'.format(status['seamless_files']), unsafe_allow_html=True)
+        st.markdown('<div class="status-item">🧹 Cleaned Files: {}</div>'.format(status['cleaned_files']), unsafe_allow_html=True)
+        st.markdown('<div class="status-item">✅ Approved Categories: {}</div>'.format(len(status['approved_categories'])), unsafe_allow_html=True)
+        st.markdown('<div class="status-item">❌ Rejected Categories: {}</div>'.format(len(status['rejected_categories'])), unsafe_allow_html=True)
+        
+        # Refresh Status Button Functionality
         if st.button("🔄 Refresh Status", use_container_width=True, key="refresh_status"):
             st.rerun()
+            st.success("Status refreshed!")
     
     analyzer.load_summary_data()
     
-    if selected_section == "🏠 Home":
+    # Display the appropriate section based on session state
+    if st.session_state.current_section == "home":
         if analyzer.load_summary_data():
             analyzer.display_executive_summary()
         else:
             st.info("Process data first to see Dashboards")
         
-    elif selected_section == "📤 Upload Files":
-        st.markdown('<div class="section-header">📤 Upload Files</div>', unsafe_allow_html=True)
+    elif st.session_state.current_section == "upload_process":
+        st.markdown('<div class="section-header">📤 Upload & Process</div>', unsafe_allow_html=True)
         
         col1, col2 = st.columns(2)
         
@@ -1531,7 +1238,7 @@ def main():
                     else:
                         st.error(message)
         
-        st.markdown("### 📁 Current Files")
+        st.markdown("### Current Files")
         col1, col2 = st.columns(2)
         
         with col1:
@@ -1554,74 +1261,50 @@ def main():
             else:
                 st.write("No files uploaded")
         
-    elif selected_section == "⚙️ Process Files":
-        st.markdown('<div class="section-header">⚙️ Process Files</div>', unsafe_allow_html=True)
+        # Complete Pipeline Button
+        st.markdown("---")
+        if st.button("🚀 Complete Pipeline", type="primary", use_container_width=True, key="full_pipeline"):
+            progress_bar = st.progress(0)
+            status_text = st.empty()
+            
+            status_text.text("🧹 Step 1/2: Cleaning data...")
+            success, message = platform.run_data_cleaning()
+            progress_bar.progress(50)
+            time.sleep(1)
+            
+            if not success:
+                status_text.text(f"❌ Data cleaning failed: {message}")
+                st.error("Pipeline stopped due to errors")
+                return
+            
+            status_text.text("🎯 Step 2/2: Running ICP processing...")
+            success, message = platform.run_icp_processing()
+            progress_bar.progress(100)
+            time.sleep(1)
+            
+            if success:
+                status_text.text("✅ Pipeline completed successfully!")
+                st.success("🎉 Complete pipeline finished! Check the analysis sections for results.")
+                # Removed balloons animation
+            else:
+                status_text.text(f"❌ ICP processing failed: {message}")
+                st.error("Pipeline completed with errors")
         
-        # Robust Processing Buttons
-        col1, col2, col3 = st.columns(3)
-        
-        with col1:
-            if st.button("🧹 Clean Data Only", use_container_width=True, key="clean_data"):
-                with st.spinner("Cleaning data..."):
-                    success, message = platform.run_data_cleaning()
-                    if success:
-                        st.success("✅ Data cleaning completed!")
-                    else:
-                        st.error(f"❌ {message}")
-        
-        with col2:
-            if st.button("🎯 Run ICP Processing", use_container_width=True, key="icp_processing"):
-                with st.spinner("Running ICP processing..."):
-                    success, message = platform.run_icp_processing()
-                    if success:
-                        st.success("✅ ICP processing completed!")
-                    else:
-                        st.error(f"❌ {message}")
-        
-        with col3:
-            if st.button("🚀 Complete Pipeline", type="primary", use_container_width=True, key="full_pipeline"):
-                progress_bar = st.progress(0)
-                status_text = st.empty()
-                
-                status_text.text("🧹 Step 1/2: Cleaning data...")
-                success, message = platform.run_data_cleaning()
-                progress_bar.progress(50)
-                time.sleep(1)
-                
-                if not success:
-                    status_text.text(f"❌ Data cleaning failed: {message}")
-                    st.error("Pipeline stopped due to errors")
-                    return
-                
-                status_text.text("🎯 Step 2/2: Running ICP processing...")
-                success, message = platform.run_icp_processing()
-                progress_bar.progress(100)
-                time.sleep(1)
-                
-                if success:
-                    status_text.text("✅ Pipeline completed successfully!")
-                    st.success("🎉 Complete pipeline finished! Check the analysis sections for results.")
-                    st.balloons()
-                else:
-                    status_text.text(f"❌ ICP processing failed: {message}")
-                    st.error("Pipeline completed with errors")
-        
-    elif selected_section == "✅ Approved Data":
+    elif st.session_state.current_section == "approved":
         if analyzer.load_summary_data() and not analyzer.approved_df.empty:
             analyzer.display_approved_analysis()
         else:
             st.info("No approved data available. Please process data first.")
         
-    elif selected_section == "❌ Rejected Data":
+    elif st.session_state.current_section == "rejected":
         if analyzer.load_summary_data() and not analyzer.rejected_df.empty:
             analyzer.display_rejected_analysis()
         else:
             st.info("No rejected data available. Please process data first.")
         
-    elif selected_section == "📥 Export Files":
+    elif st.session_state.current_section == "export":
         st.markdown('<div class="section-header">📥 Export Files</div>', unsafe_allow_html=True)
         
-        # Clean Export Station with only Approved and Rejected Files sections
         col1, col2 = st.columns(2)
         
         with col1:
@@ -1660,7 +1343,6 @@ def main():
             </div>
             """, unsafe_allow_html=True)
             
-            # Only show categorized rejected files (same structure as approved)
             if status['rejected_categories']:
                 for category in status['rejected_categories']:
                     with st.expander(f"📁 {category} Files", expanded=False):

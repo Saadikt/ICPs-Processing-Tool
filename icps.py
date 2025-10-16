@@ -128,13 +128,15 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Head of Maintenance", "Director of Plant Operations", "IT Operations Lead",
                     "Integration Lead", "Quality Manager", "ERP Manager", "IT Manager",
                     "Operations Director", "VP Operations", "Maintenance Director", "Engineering Director",
-                    "Operations Manager", "Supply Chain Manager", "Logistics Manager"
+                    "Operations Manager", "Supply Chain Manager", "Logistics Manager",
+                    "Vice President of Operations", "Vice President Operations", "Manager Operations",
+                    "Operations Vice President"
                 ]),
                 "tier3": parse_titles_list([
                     "Chief Operations Officer", "COO", "Chief Integrations Officer", "CIO",
                     "Head of Manufacturing", "Chief Finance Officer", "CFO", "Chief Executive Officer", 
                     "CEO", "Owner", "Head of Digital Transformation", "Chief Operating Officer",
-                    "Plant Director", "Manufacturing Director", "Operations VP"
+                    "Plant Director", "Manufacturing Director", "Director Plant", "Director Manufacturing"
                 ])
             }
         },
@@ -149,7 +151,8 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Customer Service Manager", "Technician Supervisor", "VP of Operations", "Director of Operations",
                     "Chief Operating Officer", "COO", "VP Operations", "Regional Manager", "Area Manager", 
                     "General Manager", "Branch Manager", "Procurement Manager", "Service Manager",
-                    "Field Technician Manager", "Mobile Workforce Manager", "Service Coordinator"
+                    "Field Technician Manager", "Mobile Workforce Manager", "Service Coordinator", "Manager Operations",
+                    "Vice President of Operations", "Vice President Operations", "Operations Vice President"
                 ])
             }
         },
@@ -160,23 +163,27 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Chief Human Resources Officer", "CHRO", "VP of Human Resources", "Director of Human Resources",
                     "HR Manager", "Head of HR", "HR Director", "People Operations Manager", 
                     "People & Culture Manager", "Head of People & Culture", "Director People & Culture",
-                    "Talent Acquisition Manager", "HRIS Manager", "HR Operations Manager", "HR Business Partner",
+                    "Talent Acquisition Manager", "HRIS Manager", "HR Operations Manager", "HR Business Partner Sernior",
                     "VP Human Resources", "Head of People and Culture", "People and Culture",
                     "Human Resources Manager", "Human Resources Director", "Talent Manager",
-                    "Employee Experience Manager", "HR Manager", "HR Director"
+                    "Employee Experience Manager", "Manager HR", "Director HR", "Director Human Resources",
+                    "Vice President Human Resources", "Vice President of Human Resources", "Director People and Culture",
+                    "HR Business Partner Lead"
                 ]),
                 "tier2": parse_titles_list([
                     "HR Business Partner", "HRBP", "People Development Manager", "Employee Experience Manager",
                     "Organizational Development Manager", "Compensation & Benefits Manager", 
                     "Performance & Engagement Manager", "HRIS Analyst", "HRIS Specialist", 
                     "Senior Recruiter", "Lead Recruiter", "Talent Acquisition Partner",
-                    "Recruitment Manager", "HR Generalist", "HR Specialist"
+                    "Recruitment Manager", "Human Resource Business Partner",
+                    "Human Resource Generalist"
                 ]),
                 "tier3": parse_titles_list([
                     "Chief People Officer", "Chief Operating Officer", "COO", "Director of Operations",
                     "VP of People Operations", "VP of Talent Management", "HR Coordinator", "HR Generalist",
                     "Office Manager", "Director Operations", "VP People Operations", "VP Talent Management",
-                    "HR Assistant", "People Operations Coordinator"
+                    "HR Assistant", "People Operations Coordinator", "HR Specialist", "Human Resources Generalist",
+                    "Human Resources Specialist"
                 ])
             }
         },
@@ -189,7 +196,8 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Recruitment Manager", "Head of Talent", "Staffing Manager", "Talent Sourcing Manager",
                     "Workforce Manager", "Headhunter", "VP Human Resources", "Director Human Resources", 
                     "Director HR", "Recruiting Manager", "Talent Manager", "Recruitment Director",
-                    "Talent Acquisition Director", "Staffing Director"
+                    "Talent Acquisition Director", "Staffing Director", "Vice President Human Resources",
+                    "Vice President of Human Resources", "Human Resources Vice President"
                 ])
             }
         },
@@ -200,12 +208,12 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Project Manager", "PMO Manager", "Scrum Master", "Director of Project Management", 
                     "Head of Projects", "Vice President of Project Management", "Chief Project Officer", 
                     "CPO", "Director Project Management", "Program Manager", "Project Director",
-                    "Project Lead", "Project Coordinator", "Delivery Manager"
+                    "Project Lead", "Project Coordinator", "Delivery Manager", "Project Management Director",
+                     "Project Executive"
                 ]),
                 "tier2": parse_titles_list([
                     "CEO", "COO", "CTO", "Chief Executive Officer", "Chief Operating Officer",
-                    "Chief Operations Officer", "Chief Technology Officer", "Project Executive",
-                    "Portfolio Manager", "Project Management Director"
+                    "Chief Operations Officer", "Chief Technology Officer"
                 ])
             }
         },
@@ -264,7 +272,7 @@ def build_icp_configurations() -> Dict[str, Dict[str, Any]]:
                     "Head of Talent & Culture", "VP of Human Resources", "VP Human Resources",
                     "Chief Human Resources Officer", "CHRO", "IT Manager", "Information Technology Manager",
                     "HR Business Partner", "Talent Manager", "People Manager",
-                    "Employee Experience Manager", "HR Operations Manager"
+                    "Employee Experience Manager", "HR Operations Manager", "Sales"
                 ]),
                 "tier3": parse_titles_list([
                     "HR Business Partner", "HRBP", "Chief Operating Officer", "COO", "Director of Operations",
