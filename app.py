@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 ICP Processing Platform - Modern Clean Theme
 """
@@ -363,6 +362,33 @@ class ICPProcessingPlatform:
         
         for directory in directories:
             directory.mkdir(parents=True, exist_ok=True)
+    
+    def reset_all_data(self):
+        """Reset all data by clearing all directories"""
+        try:
+            directories_to_clear = [
+                self.linkedin_dir,
+                self.seamless_dir,
+                self.cleaned_dir,
+                self.output_dir
+            ]
+            
+            for directory in directories_to_clear:
+                if directory.exists():
+                    # Remove all files and subdirectories
+                    for item in directory.iterdir():
+                        if item.is_file():
+                            item.unlink()
+                        elif item.is_dir():
+                            shutil.rmtree(item)
+            
+            # Recreate directories
+            self._create_directories()
+            
+            return True, "✅ All data has been reset successfully"
+            
+        except Exception as e:
+            return False, f"❌ Error resetting data: {str(e)}"
     
     def save_uploaded_file(self, uploaded_file, file_type: str):
         """Save uploaded file to appropriate directory"""
@@ -1263,10 +1289,17 @@ def main():
         st.markdown('<div class="status-item">✅ Approved Categories: {}</div>'.format(len(status['approved_categories'])), unsafe_allow_html=True)
         st.markdown('<div class="status-item">❌ Rejected Categories: {}</div>'.format(len(status['rejected_categories'])), unsafe_allow_html=True)
         
-        # Refresh Status Button Functionality
-        if st.button("🔄 Refresh Status", use_container_width=True, key="refresh_status"):
-            st.rerun()
-            st.success("Status refreshed!")
+        # Reset Everything Button Functionality
+        if st.button("🔄 Reset Everything", use_container_width=True, key="reset_everything"):
+            success, message = platform.reset_all_data()
+            if success:
+                st.success(message)
+                # Clear session state and rerun to reset the UI
+                for key in list(st.session_state.keys()):
+                    del st.session_state[key]
+                st.rerun()
+            else:
+                st.error(message)
     
     analyzer.load_summary_data()
     
